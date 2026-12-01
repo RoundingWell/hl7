@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `NK1.40` and `NK1.41` now repeat: `NK1::getTelecommunicationInformation()` and
+  `NK1::getContactPersonTelecommunicationInformation()` return `list<XTN>` instead of a single `XTN`.
+
 ## [0.11.0] - 2026-10-17
 
 ### Changed

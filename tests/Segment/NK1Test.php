@@ -150,11 +150,11 @@ final class NK1Test extends TestCase
         $this->assertSame('8885553333', $this->nk1->getContactPersonPhoneNumber()[0]->getTelephoneNumber()->getValue());
         $this->assertSame(
             '8885554444',
-            $this->nk1->getTelecommunicationInformation()->getTelephoneNumber()->getValue(),
+            $this->nk1->getTelecommunicationInformation()[0]->getTelephoneNumber()->getValue(),
         );
         $this->assertSame(
             '8885555555',
-            $this->nk1->getContactPersonTelecommunicationInformation()->getTelephoneNumber()->getValue(),
+            $this->nk1->getContactPersonTelecommunicationInformation()[0]->getTelephoneNumber()->getValue(),
         );
     }
 

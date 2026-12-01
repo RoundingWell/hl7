@@ -67,8 +67,8 @@ final class NK1 extends AbstractSegment
         $this->add(new TypeDefinition('Contact Person Social Security Number', ST::class, maxReps: 1));
         $this->add(new TypeDefinition('Next of Kin Birth Place', ST::class, maxReps: 1));
         $this->add(new TypeDefinition('VIP Indicator', CWE::class, maxReps: 1));
-        $this->add(new TypeDefinition('Next of Kin Telecommunication Information', XTN::class, maxReps: 1));
-        $this->add(new TypeDefinition("Contact Person's Telecommunication Information", XTN::class, maxReps: 1));
+        $this->add(new TypeDefinition('Next of Kin Telecommunication Information', XTN::class));
+        $this->add(new TypeDefinition("Contact Person's Telecommunication Information", XTN::class));
     }
 
     /**
@@ -417,17 +417,21 @@ final class NK1 extends AbstractSegment
 
     /**
      * NK1.40 Next of Kin Telecommunication Information
+     *
+     * @return list<XTN>
      */
-    public function getTelecommunicationInformation(): XTN
+    public function getTelecommunicationInformation(): array
     {
-        return $this->getFieldRepetition(40, 0);
+        return $this->getField(40);
     }
 
     /**
      * NK1.41 Contact Person's Telecommunication Information
+     *
+     * @return list<XTN>
      */
-    public function getContactPersonTelecommunicationInformation(): XTN
+    public function getContactPersonTelecommunicationInformation(): array
     {
-        return $this->getFieldRepetition(41, 0);
+        return $this->getField(41);
     }
 }
