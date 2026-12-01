@@ -78,7 +78,7 @@ final class PV1 extends AbstractSegment
         $this->add(new TypeDefinition('Total Payments', NM::class, maxReps: 1));
         $this->add(new TypeDefinition('Alternate Visit ID', CX::class));
         $this->add(new TypeDefinition('Visit Indicator', CWE::class, maxReps: 1));
-        $this->add(new TypeDefinition('Other Healthcare Provider', ST::class, maxReps: 1));
+        $this->add(new TypeDefinition('Other Healthcare Provider', XCN::class));
         $this->add(new TypeDefinition('Service Episode Description', ST::class, maxReps: 1));
         $this->add(new TypeDefinition('Service Episode Identifier', CX::class, maxReps: 1));
     }
@@ -515,10 +515,12 @@ final class PV1 extends AbstractSegment
 
     /**
      * PV1.52 Other Healthcare Provider
+     *
+     * @return list<XCN>
      */
-    public function getOtherHealthcareProvider(): ST
+    public function getOtherHealthcareProvider(): array
     {
-        return $this->getFieldRepetition(52, 0);
+        return $this->getField(52);
     }
 
     /**

@@ -28,7 +28,7 @@ final class DG1 extends AbstractSegment
     {
         $this->add(new TypeDefinition('Set ID', SI::class, isRequired: true, maxReps: 1));
         $this->add(new TypeDefinition('Diagnosis Coding Method', ST::class, maxReps: 1));
-        $this->add(new TypeDefinition('Diagnosis Code', CWE::class, isRequired: true, maxReps: 1));
+        $this->add(new TypeDefinition('Diagnosis Code', CWE::class, maxReps: 1));
         $this->add(new TypeDefinition('Diagnosis Description', ST::class, maxReps: 1));
         $this->add(new TypeDefinition('Diagnosis Date/Time', DTM::class, maxReps: 1));
         $this->add(new TypeDefinition('Diagnosis Type', CWE::class, isRequired: true, maxReps: 1));

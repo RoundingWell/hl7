@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `MSA.5`–`MSA.8`: `getDelayedAcknowledgmentType()`, `getErrorCondition()`, `getMessageWaitingNumber()`,
+  `getMessageWaitingPriority()`.
+
+### Changed
+
+- `PID.4`, `PID.9` and `PV1.52` use their v2.5 types and repeat, so v2.5 messages parse correctly:
+  `PID::getAlternateIdentity()` returns `list<CX>`, `PID::getPatientAlias()` returns `list<XPN>`, and
+  `PV1::getOtherHealthcareProvider()` returns `list<XCN>`.
+- `PID.3` and `PID.5` are now required.
+- `OBX.2`, `OBX.4` and `DG1.3` are no longer required.
+
 ## [0.12.0] - 2026-12-01
 
 ### Changed
