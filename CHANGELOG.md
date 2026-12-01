@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-01
+
 ### Added
 
 - `MSA.5`–`MSA.8`: `getDelayedAcknowledgmentType()`, `getErrorCondition()`, `getMessageWaitingNumber()`,
@@ -163,7 +165,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of the tool
 
-[Unreleased]: https://github.com/RoundingWell/hl7/compare/0.12.0...main
+[Unreleased]: https://github.com/RoundingWell/hl7/compare/0.13.0...main
+[0.13.0]: https://github.com/RoundingWell/hl7/releases/tag/0.13.0
 [0.12.0]: https://github.com/RoundingWell/hl7/releases/tag/0.12.0
 [0.11.0]: https://github.com/RoundingWell/hl7/releases/tag/0.11.0
 [0.10.0]: https://github.com/RoundingWell/hl7/releases/tag/0.10.0
