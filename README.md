@@ -5,7 +5,13 @@ An ADT/HL7 parser for PHP that turns raw HL7 messages into strongly-typed, struc
 Instead of hand-splitting pipe-delimited strings, you parse a message once and read its
 segments, fields, and data-type components through named accessors.
 
-#### AI Note
+## Version Support
+
+Segment and data-type definitions target the HL7 v2.7 specification. Parsing aims to stay
+backward compatible with messages from v2.5 onward: where a field changed type or was withdrawn
+between v2.5 and v2.7, it keeps a definition that still parses v2.5 messages correctly.
+
+## AI Note
 
 This project contains code written by both humans and agentic tools. The core functionality
 was developed entirely by humans. Agentic tools have been used to expand the functionality
