@@ -10,3 +10,13 @@ updates:
     default-days: 7
   labels:
     - "dependencies"
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: daily
+    time: "03:00"
+    timezone: "America/Chicago"
+  cooldown:
+    default-days: 7
+  labels:
+    - "dependencies"
