@@ -62,8 +62,8 @@ final class NK1Test extends TestCase
             '123121234', // NK1.37 Contact Person Social Security Number
             'Duckburg', // NK1.38 Next of Kin Birth Place
             'VIP^Important', // NK1.39 VIP Indicator
-            '8885554444', // NK1.40 Next of Kin Telecommunication Information
-            '8885555555', // NK1.41 Contact Person's Telecommunication Information
+            '8885554444~8885554445', // NK1.40 Next of Kin Telecommunication Information (repeating)
+            '8885555555~8885555556', // NK1.41 Contact Person's Telecommunication Information (repeating)
         ]));
     }
 
@@ -148,14 +148,16 @@ final class NK1Test extends TestCase
 
         $this->assertSame('8885552222', $this->nk1->getBusinessPhoneNumber()[0]->getTelephoneNumber()->getValue());
         $this->assertSame('8885553333', $this->nk1->getContactPersonPhoneNumber()[0]->getTelephoneNumber()->getValue());
-        $this->assertSame(
-            '8885554444',
-            $this->nk1->getTelecommunicationInformation()->getTelephoneNumber()->getValue(),
-        );
-        $this->assertSame(
-            '8885555555',
-            $this->nk1->getContactPersonTelecommunicationInformation()->getTelephoneNumber()->getValue(),
-        );
+
+        $telecom = $this->nk1->getTelecommunicationInformation();
+        $this->assertCount(2, $telecom);
+        $this->assertSame('8885554444', $telecom[0]->getTelephoneNumber()->getValue());
+        $this->assertSame('8885554445', $telecom[1]->getTelephoneNumber()->getValue());
+
+        $contactTelecom = $this->nk1->getContactPersonTelecommunicationInformation();
+        $this->assertCount(2, $contactTelecom);
+        $this->assertSame('8885555555', $contactTelecom[0]->getTelephoneNumber()->getValue());
+        $this->assertSame('8885555556', $contactTelecom[1]->getTelephoneNumber()->getValue());
     }
 
     public function testDateFieldsMapToTheirValues(): void
