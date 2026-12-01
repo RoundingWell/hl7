@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-01
+
 ### Changed
 
 - `NK1.40` and `NK1.41` now repeat: `NK1::getTelecommunicationInformation()` and
@@ -148,7 +150,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release of the tool
 
-[Unreleased]: https://github.com/RoundingWell/hl7/compare/0.11.0...main
+[Unreleased]: https://github.com/RoundingWell/hl7/compare/0.12.0...main
+[0.12.0]: https://github.com/RoundingWell/hl7/releases/tag/0.12.0
 [0.11.0]: https://github.com/RoundingWell/hl7/releases/tag/0.11.0
 [0.10.0]: https://github.com/RoundingWell/hl7/releases/tag/0.10.0
 [0.9.0]: https://github.com/RoundingWell/hl7/releases/tag/0.9.0
