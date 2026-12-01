@@ -29,9 +29,9 @@ final class OBX extends AbstractSegment
     public function __construct()
     {
         $this->add(new TypeDefinition('Set ID', SI::class, maxReps: 1));
-        $this->add(new TypeDefinition('Value Type', ID::class, args: ['table' => 125], isRequired: true, maxReps: 1));
+        $this->add(new TypeDefinition('Value Type', ID::class, args: ['table' => 125], maxReps: 1));
         $this->add(new TypeDefinition('Observation Identifier', CWE::class, isRequired: true, maxReps: 1));
-        $this->add(new TypeDefinition('Observation Sub-ID', ST::class, isRequired: true, maxReps: 1));
+        $this->add(new TypeDefinition('Observation Sub-ID', ST::class, maxReps: 1));
         $this->add(new TypeDefinition('Observation Value', Varies::class));
         $this->add(new TypeDefinition('Units', CWE::class, maxReps: 1));
         $this->add(new TypeDefinition('References Range', ST::class, maxReps: 1));

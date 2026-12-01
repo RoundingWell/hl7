@@ -27,6 +27,10 @@ final class MSATest extends TestCase
             'MSGCTRL1', // MSA.2 Message Control ID
             'Everything is fine', // MSA.3 Text Message
             '42', // MSA.4 Expected Sequence Number
+            'D', // MSA.5 Delayed Acknowledgment Type
+            '207^Application internal error', // MSA.6 Error Condition
+            '3', // MSA.7 Message Waiting Number
+            'H', // MSA.8 Message Waiting Priority
         ]));
     }
 
@@ -38,5 +42,9 @@ final class MSATest extends TestCase
         $this->assertSame('MSGCTRL1', $this->msa->getMessageControlId()->getValue());
         $this->assertSame('Everything is fine', $this->msa->getTextMessage()->getValue());
         $this->assertSame('42', $this->msa->getExpectedSequenceNumber()->getValue());
+        $this->assertSame('D', $this->msa->getDelayedAcknowledgmentType()->getValue());
+        $this->assertSame('207', $this->msa->getErrorCondition()->getIdentifier()->getValue());
+        $this->assertSame('3', $this->msa->getMessageWaitingNumber()->getValue());
+        $this->assertSame('H', $this->msa->getMessageWaitingPriority()->getValue());
     }
 }

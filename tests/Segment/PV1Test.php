@@ -74,7 +74,7 @@ final class PV1Test extends TestCase
             '3900', // PV1.49 Total Payments
             'ALT1^^^AccMgr^VN~ALT2^^^AccMgr^VN', // PV1.50 Alternate Visit ID (repeating)
             'VI^Visit', // PV1.51 Visit Indicator
-            'ProviderX', // PV1.52 Other Healthcare Provider
+            'P1^SMITH^JOHN~P2^JONES^AMY', // PV1.52 Other Healthcare Provider (repeating)
             'Episode description', // PV1.53 Service Episode Description
             'EPI123^^^AccMgr^SE', // PV1.54 Service Episode Identifier
         ]));
@@ -227,9 +227,16 @@ final class PV1Test extends TestCase
         $this->assertSame('20200115130000', $this->pv1->getDischargeDateTime()->getValue());
     }
 
+    public function testOtherHealthcareProviderRepeats(): void
+    {
+        $providers = $this->pv1->getOtherHealthcareProvider();
+        $this->assertCount(2, $providers);
+        $this->assertSame('P2', $providers[1]->getId()->getValue());
+        $this->assertSame('JONES', $providers[1]->getFamilyName()->getSurname()->getValue());
+    }
+
     public function testFreeTextFieldsMapToTheirValues(): void
     {
-        $this->assertSame('ProviderX', $this->pv1->getOtherHealthcareProvider()->getValue());
         $this->assertSame('Episode description', $this->pv1->getServiceEpisodeDescription()->getValue());
     }
 }

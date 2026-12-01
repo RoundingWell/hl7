@@ -27,12 +27,12 @@ final class PIDTest extends TestCase
             '1', // PID.1 Set ID
             '2', // PID.2 Patient ID
             '10006579^^^AccMgr^MRN~99999^^^AccMgr^MR', // PID.3 Patient Identifier List (repeating)
-            '4', // PID.4 Alternate Patient ID
+            'ALT4^^^AccMgr^PI~ALT5^^^AccMgr^PI', // PID.4 Alternate Patient ID (repeating)
             'DUCK^DONALD^D~MOUSE^MICKEY', // PID.5 Patient Name (repeating)
             'DUCK^DAISY', // PID.6 Mother's Maiden Name (repeating)
             '19241010', // PID.7 Date/Time of Birth
             'M^Male', // PID.8 Administrative Sex
-            'DON', // PID.9 Patient Alias
+            'DUCK^DON~DUCK^D', // PID.9 Patient Alias (repeating)
             '2106-3^White~1002-5^American', // PID.10 Race (repeating)
             '111 DUCK ST^^FOWL^CA^999990000~222 GOOSE LN^^FOWL^CA^88888', // PID.11 Patient Address (repeating)
             'CountyX', // PID.12 County Code
@@ -71,7 +71,6 @@ final class PIDTest extends TestCase
     {
         $this->assertSame('1', $this->pid->getIdentity()->getValue());
         $this->assertSame('2', $this->pid->getPatientIdentity()->getValue());
-        $this->assertSame('4', $this->pid->getAlternateIdentity()->getValue());
     }
 
     public function testIdentifierListsCollectEachRepetition(): void
@@ -135,9 +134,19 @@ final class PIDTest extends TestCase
         $this->assertSame('TRIBE', $this->pid->getTribalCitizenship()[0]->getIdentifier()->getValue());
     }
 
+    public function testV25RepeatingFieldsMapToTheirValues(): void
+    {
+        $alternate = $this->pid->getAlternateIdentity();
+        $this->assertCount(2, $alternate);
+        $this->assertSame('ALT5', $alternate[1]->getId()->getValue());
+
+        $alias = $this->pid->getPatientAlias();
+        $this->assertCount(2, $alias);
+        $this->assertSame('D', $alias[1]->getGivenName()->getValue());
+    }
+
     public function testFreeTextFieldsMapToTheirValues(): void
     {
-        $this->assertSame('DON', $this->pid->getPatientAlias()->getValue());
         $this->assertSame('CountyX', $this->pid->getCountyCode()->getValue());
         $this->assertSame('123121234', $this->pid->getSsnNumber()->getValue());
         $this->assertSame('DL12345', $this->pid->getDriverLicenseNumber()->getValue());

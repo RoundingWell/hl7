@@ -29,13 +29,13 @@ final class PID extends AbstractSegment
     {
         $this->add(new TypeDefinition('Set ID', SI::class, maxReps: 1));
         $this->add(new TypeDefinition('Patient ID', SI::class, maxReps: 1));
-        $this->add(new TypeDefinition('Patient Identifier List', CX::class));
-        $this->add(new TypeDefinition('Alternate Patient ID', SI::class, maxReps: 1));
-        $this->add(new TypeDefinition('Patient Name', XPN::class));
+        $this->add(new TypeDefinition('Patient Identifier List', CX::class, isRequired: true));
+        $this->add(new TypeDefinition('Alternate Patient ID', CX::class));
+        $this->add(new TypeDefinition('Patient Name', XPN::class, isRequired: true));
         $this->add(new TypeDefinition("Mother's Maiden Name", XPN::class));
         $this->add(new TypeDefinition('Date/Time of Birth', DTM::class, maxReps: 1));
         $this->add(new TypeDefinition('Administrative Sex', CWE::class, maxReps: 1));
-        $this->add(new TypeDefinition('Patient Alias', ST::class, maxReps: 1));
+        $this->add(new TypeDefinition('Patient Alias', XPN::class));
         $this->add(new TypeDefinition('Race', CWE::class));
         $this->add(new TypeDefinition('Patient Address', XAD::class));
         $this->add(new TypeDefinition('County Code', ST::class, maxReps: 1));
@@ -97,10 +97,12 @@ final class PID extends AbstractSegment
 
     /**
      * PID.4 Alternate Patient ID
+     *
+     * @return list<CX>
      */
-    public function getAlternateIdentity(): SI
+    public function getAlternateIdentity(): array
     {
-        return $this->getFieldRepetition(4, 0);
+        return $this->getField(4);
     }
 
     /**
@@ -141,10 +143,12 @@ final class PID extends AbstractSegment
 
     /**
      * PID.9 Patient Alias
+     *
+     * @return list<XPN>
      */
-    public function getPatientAlias(): ST
+    public function getPatientAlias(): array
     {
-        return $this->getFieldRepetition(9, 0);
+        return $this->getField(9);
     }
 
     /**
