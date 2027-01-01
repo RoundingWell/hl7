@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   review:
-    uses: antongulin/robin/.github/workflows/review.yml@113e91b5fa1f645839284b8c613743c6a7bf6bd8 # v2.13.7
+    uses: antongulin/robin/.github/workflows/review.yml@bf41eed1459712eed43e5dfe4365c8052c3b3cce # v2.14.0
     with:
       review-on-synchronize: true
       runner: '"blacksmith-2vcpu-ubuntu-2604"'
